@@ -28,16 +28,19 @@ ae2p.duckdns.org {
 		file_server
 	}
 
-	# ── 마이데이 (daypad, pm2: day-api) ── Expo 웹은 baseUrl '/day' 로 빌드된다
-	redir /day /day/
-	handle_path /api/day/* {
+	# ── 스튜디오 (daypad 저장소, pm2: day-api) ── Expo 웹은 baseUrl '/studio' 로 빌드된다
+	# 예전 마이데이 주소(/day)는 스튜디오로 보낸다 (P-0006)
+	redir /day /studio/
+	redir /day/* /studio/
+	redir /studio /studio/
+	handle_path /api/studio/* {
 		reverse_proxy 127.0.0.1:8093
 	}
-	handle_path /day/* {
+	handle_path /studio/* {
 		root * /home/ubuntu/daypad/app/dist
 		# 해시가 붙은 빌드 파일 말고는(HTML 등) 매번 서버에 확인 (바뀌지 않았으면 304)
-		@day_html not path /_expo/* /assets/*
-		header @day_html Cache-Control "no-cache"
+		@studio_html not path /_expo/* /assets/*
+		header @studio_html Cache-Control "no-cache"
 		try_files {path} /index.html
 		file_server
 	}

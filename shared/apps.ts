@@ -99,27 +99,27 @@ const IDCARD = pixelSvg([
   'kkkkkkkkkkkk',
 ], '#c2762b');
 
-// 마이데이: 모닥불 (낮 숲 · 밤 숲 테마의 대표 그림)
-const CAMPFIRE = pixelSvg([
+// 스튜디오: 슬레이트(클래퍼보드). daypad app/src/pixel/sprites.ts 의 logo 와 같은 격자
+const SLATE = pixelSvg([
+  'kkkkkkkkkkkk',
+  'kwkkwkkwkkwk',
+  'kkkkkkkkkkkk',
+  'kaaaaaaaaaak',
+  'kawwwwwwwwak',
+  'kawkkkkkkwak',
+  'kawwwwwwwwak',
+  'kawkkkkwwwak',
+  'kawwwwwwwwak',
+  'kaaaaaaaaaak',
+  'kkkkkkkkkkkk',
   '............',
-  '.....kk.....',
-  '....kaak....',
-  '...kaagak...',
-  '...kagggk...',
-  '..kaagggak..',
-  '..kaagggak..',
-  '...kaaaak...',
-  '..bbbbbbbb..',
-  '.bkbkbkbkbb.',
-  '..kk....kk..',
-  '............',
-], '#e8542a');
+], '#2b6fd6');
 
 export const APPS: PortalApp[] = [
-  // 마이데이(P-0005): 첫 번째 메뉴
+  // 스튜디오(P-0006, 마이데이 자리): 첫 번째 메뉴
   {
-    id: 'day', name: '마이데이', desc: '일기 · 캘린더 · 일정 공유', path: '/day/', tone: 'work', ready: true,
-    logo: { svg: CAMPFIRE, size: 100 },
+    id: 'studio', name: '스튜디오', desc: 'YouTube · Instagram · 앱인토스 수익 현황', path: '/studio/', tone: 'work', ready: true,
+    logo: { svg: SLATE, size: 100 },
   },
   {
     id: 'diary', name: '업무일지++', desc: '업무 · 일지 · 캘린더', path: '/diary/', tone: 'work', ready: true,
